@@ -1,0 +1,202 @@
+{
+  "info": {
+    "watch_source": "source-1",
+    "days": 366,
+    "eligible_days": 362,
+    "split_days": {
+      "train": 217,
+      "validation": 72,
+      "test": 73
+    },
+    "split_dates": {
+      "train": [
+        "2025-12-10",
+        "2026-07-15"
+      ],
+      "validation": [
+        "2026-07-16",
+        "2026-09-25"
+      ],
+      "test": [
+        "2026-09-26",
+        "2026-12-07"
+      ]
+    },
+    "final_model": {
+      "name": "Gradient boosting",
+      "feature_set": "H+A+S+N: + overnight HRV",
+      "params": {
+        "max_depth": 2
+      }
+    },
+    "sleep_tests": [
+      {
+        "model": "Ridge",
+        "without": "H+A: + activity",
+        "with_": "H+A+S: + sleep",
+        "MAE_reduction_ms": -0.014453905354830855,
+        "ci95": [
+          -0.26720226801936914,
+          0.25542240482383827
+        ]
+      },
+      {
+        "model": "Ridge",
+        "without": "H+A+S: + sleep",
+        "with_": "H+A+S+N: + overnight HRV",
+        "MAE_reduction_ms": -0.06736154547180608,
+        "ci95": [
+          -0.3761118072363486,
+          0.23158434943680084
+        ]
+      },
+      {
+        "model": "Gradient boosting",
+        "without": "H+A: + activity",
+        "with_": "H+A+S: + sleep",
+        "MAE_reduction_ms": 0.2863409708736875,
+        "ci95": [
+          -0.48295833633504376,
+          1.0117786196510092
+        ]
+      },
+      {
+        "model": "Gradient boosting",
+        "without": "H+A+S: + sleep",
+        "with_": "H+A+S+N: + overnight HRV",
+        "MAE_reduction_ms": 0.4741449416499965,
+        "ci95": [
+          -0.6817283354809881,
+          1.8416866178284999
+        ]
+      },
+      {
+        "model": "Random forest",
+        "without": "H+A: + activity",
+        "with_": "H+A+S: + sleep",
+        "MAE_reduction_ms": -0.4433377153061041,
+        "ci95": [
+          -0.8629354577771599,
+          0.0729356081423065
+        ]
+      },
+      {
+        "model": "Random forest",
+        "without": "H+A+S: + sleep",
+        "with_": "H+A+S+N: + overnight HRV",
+        "MAE_reduction_ms": 0.24778398551012476,
+        "ci95": [
+          -0.29647688420430207,
+          0.8333942539260251
+        ]
+      }
+    ]
+  },
+  "demo": {
+    "modelApple": {
+      "n": 73,
+      "people": 1,
+      "target": "Apple Watch SDNN after waking (ms)",
+      "results": [
+        {
+          "model": "Same as yesterday",
+          "kind": "baseline",
+          "MAE": 26.748599178082195,
+          "RMSE": 34.51254743440039,
+          "R2": -1.4330741043950876
+        },
+        {
+          "model": "7-day average",
+          "kind": "baseline",
+          "MAE": 19.42040130136986,
+          "RMSE": 23.963171412648173,
+          "R2": -0.172978068550514
+        },
+        {
+          "model": "Ridge (H)",
+          "kind": "model",
+          "MAE": 20.05594803222841,
+          "RMSE": 24.298158666971982,
+          "R2": -0.20600200755542297
+        },
+        {
+          "model": "Gradient boosting (H)",
+          "kind": "model",
+          "MAE": 20.718091102398304,
+          "RMSE": 25.05567835866825,
+          "R2": -0.2823708403219254
+        },
+        {
+          "model": "Random forest (H)",
+          "kind": "model",
+          "MAE": 19.91167282900361,
+          "RMSE": 23.98789159854394,
+          "R2": -0.17539938345336892
+        },
+        {
+          "model": "Ridge (H+A)",
+          "kind": "model",
+          "MAE": 19.33863007137625,
+          "RMSE": 23.554646328967056,
+          "R2": -0.13332502578062755
+        },
+        {
+          "model": "Gradient boosting (H+A)",
+          "kind": "model",
+          "MAE": 20.368878839604612,
+          "RMSE": 25.005217733682507,
+          "R2": -0.2772108065049579
+        },
+        {
+          "model": "Random forest (H+A)",
+          "kind": "model",
+          "MAE": 19.557621419688072,
+          "RMSE": 23.770705299608082,
+          "R2": -0.15421161163649044
+        },
+        {
+          "model": "Ridge (H+A+S)",
+          "kind": "model",
+          "MAE": 19.353083976731078,
+          "RMSE": 23.786960888380175,
+          "R2": -0.15579076584373563
+        },
+        {
+          "model": "Gradient boosting (H+A+S)",
+          "kind": "model",
+          "MAE": 20.082537868730924,
+          "RMSE": 24.335946777878846,
+          "R2": -0.20975603477075921
+        },
+        {
+          "model": "Random forest (H+A+S)",
+          "kind": "model",
+          "MAE": 20.00095913499418,
+          "RMSE": 24.344287256110487,
+          "R2": -0.21058539826267175
+        },
+        {
+          "model": "Ridge (H+A+S+N)",
+          "kind": "model",
+          "MAE": 19.42044552220289,
+          "RMSE": 23.801058574849666,
+          "R2": -0.15716116405037694
+        },
+        {
+          "model": "Gradient boosting (H+A+S+N)",
+          "kind": "model",
+          "MAE": 19.60839292708093,
+          "RMSE": 24.015064119663066,
+          "R2": -0.1780637821814719
+        },
+        {
+          "model": "Random forest (H+A+S+N)",
+          "kind": "model",
+          "MAE": 19.753175149484054,
+          "RMSE": 24.164699400529667,
+          "R2": -0.1927902967229811
+        }
+      ]
+    }
+  }
+}

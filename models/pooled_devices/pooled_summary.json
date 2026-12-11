@@ -1,0 +1,96 @@
+{
+ "people": {
+  "Apple Watch (you)": {
+   "device": "Apple Watch",
+   "hrv_metric": "SDNN",
+   "nights": 223,
+   "first": "2025-12-11",
+   "last": "2026-12-07",
+   "test_nights": 45,
+   "night_to_night_r": 0.07886236256285625,
+   "hrv_vs_lowHR_r": -0.052014722985024325
+  },
+  "Oura (GitHub, 2+ yrs)": {
+   "device": "Oura ring",
+   "hrv_metric": "RMSSD",
+   "nights": 847,
+   "first": "2022-09-17",
+   "last": "2025-12-15",
+   "test_nights": 170,
+   "night_to_night_r": 0.5592590045472721,
+   "hrv_vs_lowHR_r": -0.7298461022498558
+  },
+  "WHOOP (GitHub, 1 mo)": {
+   "device": "WHOOP",
+   "hrv_metric": "RMSSD",
+   "nights": 24,
+   "first": "2026-05-09",
+   "last": "2026-06-03",
+   "test_nights": 5,
+   "night_to_night_r": -0.24251429598224183,
+   "hrv_vs_lowHR_r": -0.44575167541477817
+  }
+ },
+ "sleep_tests": [
+  {
+   "model": "Ridge",
+   "person": "Apple Watch (you)",
+   "n": 45,
+   "MAE_reduction_ms": -0.1111605425373521,
+   "ci95": [
+    -0.6364080046160602,
+    0.5045759406887705
+   ]
+  },
+  {
+   "model": "Ridge",
+   "person": "Oura (GitHub, 2+ yrs)",
+   "n": 170,
+   "MAE_reduction_ms": -0.1210081865975073,
+   "ci95": [
+    -0.2192338014791451,
+    -0.029969162534812275
+   ]
+  },
+  {
+   "model": "Gradient boosting",
+   "person": "Apple Watch (you)",
+   "n": 45,
+   "MAE_reduction_ms": 0.4814886299842524,
+   "ci95": [
+    -0.9765517622384947,
+    1.5445325766279825
+   ]
+  },
+  {
+   "model": "Gradient boosting",
+   "person": "Oura (GitHub, 2+ yrs)",
+   "n": 170,
+   "MAE_reduction_ms": 0.17778903792814355,
+   "ci95": [
+    -0.0264279096728122,
+    0.41311788852563947
+   ]
+  },
+  {
+   "model": "Random forest",
+   "person": "Apple Watch (you)",
+   "n": 45,
+   "MAE_reduction_ms": -0.7438136673124001,
+   "ci95": [
+    -2.3574657988261456,
+    1.0126608402139605
+   ]
+  },
+  {
+   "model": "Random forest",
+   "person": "Oura (GitHub, 2+ yrs)",
+   "n": 170,
+   "MAE_reduction_ms": 0.0576312989181511,
+   "ci95": [
+    -0.18622560836912272,
+    0.271251646078833
+   ]
+  }
+ ]
+}

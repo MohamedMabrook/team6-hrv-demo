@@ -1,0 +1,32 @@
+<!-- ======================= YOUR WATCH ======================= -->
+<style>
+.drop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:34px 18px;border:1.5px dashed rgba(255,255,255,.22);border-radius:22px;background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06)}
+.drop b{font-size:17px}.drop small{color:var(--ink3);font-size:13px;max-width:520px}
+.wbar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px;display:none}
+.wbar i{display:block;height:100%;width:0;background:var(--green);transition:width .15s}
+.wq{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}
+.wq div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04)}
+.wq b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.wq small{color:var(--ink3);font-size:12.5px}
+</style>
+<section class="tab" id="t-watch">
+  <h1 class="h2 serif" style="margin-top:14px">Your <em>watch</em></h1>
+  <p class="sub">Drop in your own Apple Health export and see tonight's HRV forecast and this morning's readiness, using the model trained on Apple Watch, Oura and WHOOP data. Everything runs in this page: your file never leaves your device.</p>
+  <label class="drop" id="wDrop"><span data-icon="heart"></span><b>Choose your <code>export.xml</code></b>
+    <small>On iPhone: Health app → your picture → Export All Health Data. Unzip the file you get, then pick <code>export.xml</code> from the <code>apple_health_export</code> folder (or drag it here).</small>
+    <input type="file" id="wFile" accept=".xml,text/xml" hidden></label>
+  <div class="wbar" id="wBar"><i></i></div>
+  <p class="sub" id="wStatus" style="margin-top:10px"></p>
+  <div id="wOut" style="display:none">
+    <div class="hero rise" id="heroW"></div>
+    <h2 class="h2 serif">Tonight's <em>forecast</em></h2>
+    <div class="card rise" style="--i:1">
+      <div class="vrow" style="align-items:flex-end;gap:18px;flex-wrap:wrap"><div class="big" id="wPred" style="font-size:44px"></div><p class="sub" id="wPredMsg" style="margin:0;max-width:520px"></p></div>
+      <h4 style="margin:16px 0 6px">What moved the forecast</h4><div id="wContrib"></div>
+    </div>
+    <div class="card chart rise" style="--i:2;margin-top:14px;position:relative" id="wChart"></div>
+    <h2 class="h2 serif">Data <em>check</em></h2>
+    <p class="sub">Real overnight HRV usually looks a bit like yesterday's, and it usually drops when your sleeping heart rate is higher. If neither shows up, treat the forecasts with extra caution.</p>
+    <div class="wq" id="wQual"></div>
+  </div>
+</section>

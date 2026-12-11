@@ -1,0 +1,49 @@
+  <style>
+  .wi{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:center}
+  @media (max-width:820px){.wi{grid-template-columns:1fr}}
+  .sl{margin-bottom:18px}.sl:last-child{margin-bottom:4px}
+  .sl .row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .sl label{flex:1;font-size:15px}.sl label small{display:block;color:var(--ink3);font-size:12.5px}
+  .sl output{font-size:24px;font-weight:300;white-space:nowrap}.sl output small{font-size:13px;color:var(--ink2);margin-left:3px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,50%),rgba(255,255,255,.16) var(--p,50%))}
+  input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.16)}
+  input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:#fff}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-9px;box-shadow:0 0 0 5px rgba(255,255,255,.15),0 2px 8px rgba(0,0,0,.4)}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.15)}
+  input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+  .wires{text-align:center}.wires .big{font-size:72px}.wires .st{font-size:13px;margin-top:6px}
+  .wires .dl{color:var(--ink2);font-size:13.5px;margin-top:8px;min-height:20px}
+  .wibtn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:13.5px;cursor:pointer;min-height:38px;margin-top:12px}
+  .wibtn:hover{background:#262d36}
+  </style>
+  <h2 class="h2 serif">What if <em>this morning</em>…</h2>
+  <p class="sub" id="wiSub">Drag a slider to see how the readiness score would change if last night had gone differently. Everything else stays the same.</p>
+  <div class="card rise" style="--i:1" id="wiCard">
+    <div class="wi">
+      <div>
+        <div class="sl"><div class="row"><label for="wi_hrv">Heart rate variability<small id="wi_hrv_n">last night</small></label><output id="wo_hrv"></output></div><input type="range" id="wi_hrv" step="1"></div>
+        <div class="sl"><div class="row"><label for="wi_hr">Resting heart rate<small id="wi_hr_n">lowest overnight</small></label><output id="wo_hr"></output></div><input type="range" id="wi_hr" step="1"></div>
+        <div class="sl"><div class="row"><label for="wi_sl">Sleep<small>hours asleep</small></label><output id="wo_sl"></output></div><input type="range" id="wi_sl" min="3" max="11" step="0.1"></div>
+      </div>
+      <div class="wires"><div class="big" id="wiScore">—</div><div class="st" id="wiSt"></div><div class="dl" id="wiDelta"></div><button class="wibtn" id="wiReset">Reset to what happened</button></div>
+    </div>
+  </div>
+  <div id="yFc" hidden>
+    <h2 class="h2 serif">Tonight's <em>forecast</em></h2>
+    <div class="card rise" style="--i:1">
+      <div class="vrow" style="grid-template-columns:auto 1fr;align-items:flex-end;gap:18px"><div class="big" id="yPred" style="font-size:44px"></div><p class="sub" id="yPredMsg" style="margin:0;max-width:560px"></p></div>
+      <h4 style="margin:16px 0 8px">What moved the forecast</h4><div id="yContrib"></div>
+      <h4 style="margin:22px 0 4px">What if tonight…</h4>
+      <p class="sub" style="font-size:13.5px;margin:0 0 14px">Change the inputs and watch the forecast. Small moves are the finding: in testing, sleep and steps added almost nothing beyond your own HRV history. If a direction looks backwards (less sleep nudging it up), that is the model fitting noise, which is why it doesn't beat the 7-night average.</p>
+      <div class="wi">
+        <div>
+          <div class="sl"><div class="row"><label for="fi_sl">Sleep last night<small>hours asleep</small></label><output id="fo_sl"></output></div><input type="range" id="fi_sl" min="3" max="11" step="0.1"></div>
+          <div class="sl"><div class="row"><label for="fi_bt">Bedtime<small>last night</small></label><output id="fo_bt"></output></div><input type="range" id="fi_bt" min="2" max="10" step="0.25"></div>
+          <div class="sl"><div class="row"><label for="fi_st">Steps<small>today</small></label><output id="fo_st"></output></div><input type="range" id="fi_st" min="0" max="30000" step="250"></div>
+          <div class="sl"><div class="row"><label for="fi_hr">Lowest heart rate<small>vs your usual</small></label><output id="fo_hr"></output></div><input type="range" id="fi_hr" min="-8" max="12" step="0.5"></div>
+        </div>
+        <div class="wires"><div class="big" id="fiPred">—<small>ms</small></div><div class="dl" id="fiDelta"></div><button class="wibtn" id="fiReset">Reset</button></div>
+      </div>
+    </div>
+  </div>
